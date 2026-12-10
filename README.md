@@ -118,4 +118,22 @@ actual measurements rather than claiming a fixed speedup.
 
 ## License
 
-Add a license before publishing this repository publicly.
+Licensed under the MIT License — see [LICENSE](LICENSE) for details.
+
+## Building with CMake (Windows / MinGW)
+
+```powershell
+cmake -S . -B build -G "MinGW Makefiles" -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
+
+## Benchmark Results
+
+Dataset: 3,000 vectors, 64 dimensions:
+
+| Metric | Value |
+| :--- | :--- |
+| **HNSW build time** | `558.719 ms` |
+| **Brute-force average query** | `130.83 us` |
+| **HNSW average query** | `224.3 us` |
+| **Recall@10** | `92.4%` |
