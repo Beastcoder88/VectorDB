@@ -29,5 +29,8 @@ target_link_libraries(vectordb_tests PRIVATE vectordb)
 add_executable(vectordb_benchmark benchmarks/benchmark.cpp)
 target_link_libraries(vectordb_benchmark PRIVATE vectordb)
 
+add_executable(bench_scale benchmarks/bench_scale.cpp)
+target_link_libraries(bench_scale PRIVATE vectordb)
+
 enable_testing()
 add_test(NAME vectordb_tests COMMAND vectordb_tests)

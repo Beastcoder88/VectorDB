@@ -129,11 +129,14 @@ ctest --test-dir build --output-on-failure
 
 ## Benchmark Results
 
-Dataset: 3,000 vectors, 64 dimensions:
+- **Dataset / Setup:** 100,000 vectors, 128 dimensions, top-`K = 10`, `M = 16`, `efConstruction = 200`
+- **Environment:** `<your CPU / RAM / OS>` (Release build)
 
-| Metric | Value |
-| :--- | :--- |
-| **HNSW build time** | `558.719 ms` |
-| **Brute-force average query** | `130.83 us` |
-| **HNSW average query** | `224.3 us` |
-| **Recall@10** | `92.4%` |
+| `efSearch` | Recall@10 | Avg Latency (µs/query) | QPS | Speedup vs. Exact |
+| :--- | :--- | :--- | :--- | :--- |
+| `10` | `0.802` | `140.099` | `7137.81` | `109.64x` |
+| `20` | `0.8958` | `201.71` | `4957.61` | `76.15x` |
+| `50` | `0.9648` | `407.973` | `2451.14` | `37.65x` |
+| `100` | `0.9832` | `707.758` | `1412.91` | `21.70x` |
+| `200` | `0.988` | `1195.33` | `836.588` | `12.85x` |
+| `400` | `0.9885` | `2044.5` | `489.118` | `7.51x` |
