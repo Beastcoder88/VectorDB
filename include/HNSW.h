@@ -11,8 +11,8 @@ namespace vectordb {
 // for a production HNSW implementation.
 class HNSW {
 public:
-    HNSW(std::size_t dimension, std::size_t M = 8,
-         std::size_t efConstruction = 100, unsigned seed = 42);
+    HNSW(std::size_t dimension, std::size_t M = 16,
+         std::size_t efConstruction = 200, unsigned seed = 42);
 
     void insert(int id, const std::vector<double>& values);
     void insertBatch(const std::vector<Record>& records);

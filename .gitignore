@@ -6,3 +6,4 @@ build/
 *.tmp
 .vscode/
 .idea/
+bench_results.csv

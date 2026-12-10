@@ -7,8 +7,8 @@
 namespace vectordb {
 class VectorDB {
 public:
-    explicit VectorDB(std::size_t dimension, std::size_t M = 8,
-                      std::size_t efConstruction = 100);
+    explicit VectorDB(std::size_t dimension, std::size_t M = 16,
+                      std::size_t efConstruction = 200);
 
     void insert(int id, const std::vector<double>& values,
                 const Metadata& metadata = {});
